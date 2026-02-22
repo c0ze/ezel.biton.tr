@@ -1,0 +1,184 @@
+:root {
+    --bg-color: #050505;
+    --text-primary: #f0f0f0;
+    --text-secondary: #888888;
+    --accent-color: #3b82f6; /* A subtle blue accent */
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.background-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(30,30,40,1) 0%, rgba(5,5,5,1) 100%);
+    z-index: -1;
+    opacity: 0.8;
+}
+
+.background-effect::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    filter: blur(80px);
+    z-index: -1;
+    animation: pulse 8s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+}
+
+.container {
+    text-align: center;
+    z-index: 1;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.glitch-wrapper {
+    position: relative;
+}
+
+.glitch {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    position: relative;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+/* Optional glitch effect on hover */
+.glitch:hover::before,
+.glitch:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch:hover::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch:hover::after {
+    left: -2px;
+    text-shadow: -2px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(13px, 9999px, 83px, 0); }
+    5% { clip: rect(61px, 9999px, 81px, 0); }
+    10% { clip: rect(89px, 9999px, 48px, 0); }
+    15% { clip: rect(55px, 9999px, 2px, 0); }
+    20% { clip: rect(6px, 9999px, 34px, 0); }
+    25% { clip: rect(32px, 9999px, 60px, 0); }
+    30% { clip: rect(81px, 9999px, 23px, 0); }
+    35% { clip: rect(24px, 9999px, 73px, 0); }
+    40% { clip: rect(96px, 9999px, 37px, 0); }
+    45% { clip: rect(15px, 9999px, 69px, 0); }
+    50% { clip: rect(48px, 9999px, 89px, 0); }
+    55% { clip: rect(72px, 9999px, 7px, 0); }
+    60% { clip: rect(18px, 9999px, 95px, 0); }
+    65% { clip: rect(84px, 9999px, 51px, 0); }
+    70% { clip: rect(3px, 9999px, 28px, 0); }
+    75% { clip: rect(59px, 9999px, 11px, 0); }
+    80% { clip: rect(41px, 9999px, 84px, 0); }
+    85% { clip: rect(92px, 9999px, 32px, 0); }
+    90% { clip: rect(27px, 9999px, 58px, 0); }
+    95% { clip: rect(76px, 9999px, 19px, 0); }
+    100% { clip: rect(10px, 9999px, 92px, 0); }
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: fade-up 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    animation: fade-up 1s ease-out 0.3s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.social-link {
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 0 15px var(--accent-glow);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes fade-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .glitch { font-size: 3.5rem; }
+    .subtitle { font-size: 1rem; }
+}
